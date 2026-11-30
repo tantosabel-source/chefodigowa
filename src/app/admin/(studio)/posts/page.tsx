@@ -8,7 +8,7 @@ import {
 import { ConfirmDelete } from "@/components/admin/confirm-submit";
 import { ArrowUpRight, Eye, EyeOff, Pencil, Plus, Search } from "@/components/icons";
 import { formatShortDate } from "@/lib/format";
-import { getAdminPosts, getPublishedPosts } from "@/lib/posts";
+import { getAdminPosts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
@@ -25,24 +25,22 @@ type PageProps = {
 export default async function AdminPostsPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const { rows, error } = await getAdminPosts();
-  const usingSeed = rows.length === 0;
-  const source = usingSeed ? await getPublishedPosts() : rows;
 
   const query = (params.q ?? "").toLowerCase();
   const filtered = query
-    ? source.filter((post) =>
+    ? rows.filter((post) =>
         [post.title, post.category, post.kind, ...post.tags]
           .join(" ")
           .toLowerCase()
           .includes(query),
       )
-    : source;
+    : rows;
 
   const notice =
     params.saved
-      ? `Saved “${params.saved}”.`
+      ? `Saved “${params.saved}”. The live site is updating now.`
       : params.updated
-        ? "Entry status updated."
+        ? "Published status updated."
         : params.deleted
           ? "Entry deleted."
           : params.error
@@ -78,11 +76,9 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
         </div>
       )}
 
-      {(error || usingSeed) && (
+      {error && (
         <div className="rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-ink/70">
-          {error
-            ? "The posts table is not available yet. Run the database schema push and refresh."
-            : "The table is empty, so the bundled demo content is shown below. Save an entry to start your own library."}
+          Content could not be read just now, so the bundled copy is shown. Refresh to try again.
         </div>
       )}
 
@@ -120,7 +116,7 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
         ) : (
           <ul className="divide-y divide-ink/8">
             {filtered.map((post) => (
-              <li key={post.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+              <li key={post.slug} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-sand">
                   <Image
                     src={post.coverImage}
@@ -171,34 +167,30 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                     </Link>
                   )}
                   <Link
-                    href={`/admin/posts/${post.id}`}
+                    href={`/admin/posts/${encodeURIComponent(post.slug)}`}
                     className="inline-flex items-center gap-1 rounded-full border border-ink/15 px-2.5 py-1.5 text-[0.66rem] font-semibold text-forest hover:border-clay hover:text-clay"
                   >
                     <Pencil className="h-3 w-3" />
                     Edit
                   </Link>
-                  {!usingSeed && (
-                    <>
-                      <form action={togglePostStatusAction}>
-                        <input type="hidden" name="id" value={post.id} />
-                        <input type="hidden" name="published" value={String(!post.published)} />
-                        <button
-                          type="submit"
-                          className="inline-flex items-center gap-1 rounded-full border border-ink/15 px-2.5 py-1.5 text-[0.66rem] font-semibold text-ink/60 hover:border-forest hover:text-forest"
-                        >
-                          {post.published ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                          {post.published ? "Unpublish" : "Publish"}
-                        </button>
-                      </form>
-                      <form action={deletePostAction}>
-                        <input type="hidden" name="id" value={post.id} />
-                        <ConfirmDelete
-                          label="Delete"
-                          className="rounded-full border border-transparent px-2.5 py-1.5 text-[0.66rem] font-semibold text-clay/70 hover:border-clay/40 hover:bg-clay/5 hover:text-clay"
-                        />
-                      </form>
-                    </>
-                  )}
+                  <form action={togglePostStatusAction}>
+                    <input type="hidden" name="slug" value={post.slug} />
+                    <input type="hidden" name="published" value={String(!post.published)} />
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-1 rounded-full border border-ink/15 px-2.5 py-1.5 text-[0.66rem] font-semibold text-ink/60 hover:border-forest hover:text-forest"
+                    >
+                      {post.published ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                      {post.published ? "Unpublish" : "Publish"}
+                    </button>
+                  </form>
+                  <form action={deletePostAction}>
+                    <input type="hidden" name="slug" value={post.slug} />
+                    <ConfirmDelete
+                      label="Delete"
+                      className="rounded-full border border-transparent px-2.5 py-1.5 text-[0.66rem] font-semibold text-clay/70 hover:border-clay/40 hover:bg-clay/5 hover:text-clay"
+                    />
+                  </form>
                 </div>
               </li>
             ))}

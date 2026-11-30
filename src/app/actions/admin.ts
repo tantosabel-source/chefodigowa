@@ -1,11 +1,17 @@
 "use server";
 
-import { eq, ne, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { db } from "@/db";
-import { messages, posts } from "@/db/schema";
+import { messages } from "@/db/schema";
+import {
+  readPosts,
+  uploadImage,
+  writePosts,
+  type ContentPost,
+} from "@/lib/content-store";
 import {
   createAdminSession,
   destroyAdminSession,
@@ -24,15 +30,19 @@ async function requireAdmin(): Promise<void> {
 function refreshPublicPages(slug?: string) {
   revalidatePath("/");
   revalidatePath("/recipes");
-  if (slug) revalidatePath(`/recipes/${slug}`);
+  if (slug) {
+    revalidatePath(`/recipes/${slug}`);
+    revalidatePath(`/admin/posts/${slug}`);
+  }
   revalidatePath("/admin");
   revalidatePath("/admin/posts");
 }
 
-function parseDate(value: string): Date {
-  if (!value) return new Date();
-  const parsed = new Date(`${value}T09:00:00`);
-  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+function parseDate(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return new Date().toISOString().slice(0, 10);
+  const parsed = new Date(`${trimmed}T09:00:00Z`);
+  return Number.isNaN(parsed.getTime()) ? new Date().toISOString().slice(0, 10) : trimmed;
 }
 
 export async function loginAction(
@@ -61,14 +71,12 @@ export async function savePostAction(
 ): Promise<FormState> {
   await requireAdmin();
 
-  const rawId = String(formData.get("id") ?? "").trim();
-  const id = rawId ? Number(rawId) : null;
+  const originalSlug = String(formData.get("originalSlug") ?? "").trim();
   const title = String(formData.get("title") ?? "").trim();
   const requestedSlug = String(formData.get("slug") ?? "").trim();
   const kind = String(formData.get("kind") ?? "recipe") === "journal" ? "journal" : "recipe";
   const category = String(formData.get("category") ?? "").trim() || (kind === "recipe" ? "Recipes" : "Journal");
   const excerpt = String(formData.get("excerpt") ?? "").trim();
-  const coverImage = String(formData.get("coverImage") ?? "").trim();
   const imageAlt = String(formData.get("imageAlt") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();
   const ingredients = splitLines(String(formData.get("ingredients") ?? ""));
@@ -83,11 +91,26 @@ export async function savePostAction(
   const publishedAt = parseDate(String(formData.get("publishedAt") ?? ""));
   const slug = slugify(requestedSlug || title);
 
+  let coverImage = String(formData.get("coverImage") ?? "").trim();
+  const upload = formData.get("coverUpload");
+  if (upload && typeof upload !== "string" && upload.size > 0) {
+    try {
+      coverImage = await uploadImage(upload);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Could not upload that image.";
+      return {
+        status: "error",
+        message: detail,
+        errors: { coverUpload: detail },
+      };
+    }
+  }
+
   const errors: Record<string, string> = {};
   if (!title) errors.title = "A title is required.";
   if (!slug) errors.slug = "Add a URL slug (or a title to build one from).";
   if (!excerpt) errors.excerpt = "Write a short excerpt for the cards and search results.";
-  if (!coverImage) errors.coverImage = "Add a cover image URL.";
+  if (!coverImage) errors.coverImage = "Add an image URL or choose a photo to upload.";
   if (!body) errors.body = "The story or recipe introduction cannot be empty.";
 
   if (Object.keys(errors).length > 0) {
@@ -95,13 +118,18 @@ export async function savePostAction(
   }
 
   try {
-    const conflict = await db
-      .select({ id: posts.id })
-      .from(posts)
-      .where(id ? and(eq(posts.slug, slug), ne(posts.id, id)) : eq(posts.slug, slug))
-      .limit(1);
+    const all = await readPosts();
+    const index = originalSlug ? all.findIndex((post) => post.slug === originalSlug) : -1;
 
-    if (conflict.length > 0) {
+    if (originalSlug && index === -1) {
+      return {
+        status: "error",
+        message: "That entry could not be found. Refresh the list and try again.",
+      };
+    }
+
+    const conflict = all.findIndex((post, position) => post.slug === slug && position !== index);
+    if (conflict >= 0) {
       return {
         status: "error",
         message: "That slug is already used by another post.",
@@ -109,14 +137,14 @@ export async function savePostAction(
       };
     }
 
-    const values = {
+    const record: ContentPost = {
       slug,
       title,
       kind,
       category,
       excerpt,
       coverImage,
-      imageAlt,
+      imageAlt: imageAlt || title,
       body,
       ingredients,
       steps,
@@ -128,34 +156,39 @@ export async function savePostAction(
       featured,
       published,
       publishedAt,
-      updatedAt: new Date(),
     };
 
-    if (id) {
-      await db.update(posts).set(values).where(eq(posts.id, id));
+    if (index >= 0) {
+      all[index] = record;
     } else {
-      await db.insert(posts).values(values);
+      all.unshift(record);
     }
-  } catch {
+
+    await writePosts(all);
+    refreshPublicPages(slug);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "";
     return {
       status: "error",
-      message: "Could not save to the database. Please try again in a moment.",
+      message: detail || "Could not save the entry. Please try again in a moment.",
     };
   }
 
-  refreshPublicPages(slug);
   redirect(`/admin/posts?saved=${encodeURIComponent(title)}`);
 }
 
 export async function deletePostAction(formData: FormData): Promise<void> {
   await requireAdmin();
-  const id = Number(formData.get("id") ?? "");
-  if (!Number.isFinite(id)) redirect("/admin/posts");
+  const slug = String(formData.get("slug") ?? "").trim();
+  if (!slug) redirect("/admin/posts");
 
   try {
-    const existing = await db.select({ slug: posts.slug }).from(posts).where(eq(posts.id, id)).limit(1);
-    await db.delete(posts).where(eq(posts.id, id));
-    refreshPublicPages(existing[0]?.slug);
+    const all = await readPosts();
+    const remaining = all.filter((post) => post.slug !== slug);
+    if (remaining.length !== all.length) {
+      await writePosts(remaining);
+      refreshPublicPages(slug);
+    }
   } catch {
     redirect("/admin/posts?error=delete");
   }
@@ -165,17 +198,17 @@ export async function deletePostAction(formData: FormData): Promise<void> {
 
 export async function togglePostStatusAction(formData: FormData): Promise<void> {
   await requireAdmin();
-  const id = Number(formData.get("id") ?? "");
-  const nextPublished = formData.get("published") === "true";
-
-  if (!Number.isFinite(id)) redirect("/admin/posts");
+  const slug = String(formData.get("slug") ?? "").trim();
+  if (!slug) redirect("/admin/posts");
 
   try {
-    await db
-      .update(posts)
-      .set({ published: nextPublished, updatedAt: new Date() })
-      .where(eq(posts.id, id));
-    refreshPublicPages();
+    const all = await readPosts();
+    const index = all.findIndex((post) => post.slug === slug);
+    if (index >= 0) {
+      all[index] = { ...all[index], published: !all[index].published };
+      await writePosts(all);
+      refreshPublicPages(slug);
+    }
   } catch {
     redirect("/admin/posts?error=status");
   }

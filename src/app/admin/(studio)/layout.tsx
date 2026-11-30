@@ -5,20 +5,16 @@ import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { ArrowUpRight } from "@/components/icons";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { getAdminMessages } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Chef studio",
-  description: "Private dashboard for the recipes, journal and messages.",
+  description: "Private dashboard for the recipes and journal.",
 };
 
 export default async function StudioLayout({ children }: { children: ReactNode }) {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
-
-  const { rows } = await getAdminMessages();
-  const unread = rows.filter((message) => !message.handled).length;
 
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
@@ -45,7 +41,7 @@ export default async function StudioLayout({ children }: { children: ReactNode }
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-8">
-        <AdminNav unread={unread} />
+        <AdminNav />
         <div className="min-w-0">{children}</div>
       </div>
     </div>

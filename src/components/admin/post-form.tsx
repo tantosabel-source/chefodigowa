@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 
 import { savePostAction } from "@/app/actions/admin";
@@ -49,8 +49,20 @@ export function PostForm({ post }: { post?: Post }) {
   const [state, formAction] = useActionState(savePostAction, initialFormState);
   const [kind, setKind] = useState(post?.kind === "journal" ? "journal" : "recipe");
   const [coverImage, setCoverImage] = useState(post?.coverImage ?? "");
+  const [preview, setPreview] = useState(post?.coverImage ?? "");
   const [published, setPublished] = useState(post?.published ?? true);
   const [featured, setFeatured] = useState(post?.featured ?? false);
+
+  useEffect(() => {
+    return () => {
+      if (preview.startsWith("blob:")) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
+
+  function chooseImage(url: string) {
+    setCoverImage(url);
+    setPreview(url);
+  }
 
   const dateValue = post
     ? new Date(post.publishedAt).toISOString().slice(0, 10)
@@ -58,7 +70,7 @@ export function PostForm({ post }: { post?: Post }) {
 
   return (
     <form action={formAction} className="space-y-4">
-      {post && <input type="hidden" name="id" value={post.id} />}
+      {post && <input type="hidden" name="originalSlug" value={post.slug} />}
 
       {state.status === "error" && (
         <div className="rounded-xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-deep" role="alert">
@@ -172,8 +184,7 @@ export function PostForm({ post }: { post?: Post }) {
               id="coverImage"
               name="coverImage"
               value={coverImage}
-              onChange={(event) => setCoverImage(event.target.value)}
-              required
+              onChange={(event) => chooseImage(event.target.value)}
               placeholder="https://… or /images/odi/portrait.webp"
               className={field}
             />
@@ -187,7 +198,7 @@ export function PostForm({ post }: { post?: Post }) {
                 <button
                   key={preset.label}
                   type="button"
-                  onClick={() => setCoverImage(preset.url)}
+                  onClick={() => chooseImage(preset.url)}
                   className={`rounded-full border px-2.5 py-1 text-[0.66rem] transition-colors ${
                     coverImage === preset.url
                       ? "border-clay bg-clay text-cream"
@@ -197,6 +208,29 @@ export function PostForm({ post }: { post?: Post }) {
                   {preset.label}
                 </button>
               ))}
+            </div>
+
+            <div className="mt-3 rounded-xl border border-dashed border-ink/20 bg-cream/40 px-3.5 py-3">
+              <label htmlFor="coverUpload" className={labelClass}>
+                Or upload a photo
+              </label>
+              <input
+                id="coverUpload"
+                name="coverUpload"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) chooseImage(URL.createObjectURL(file));
+                }}
+                className="w-full text-[0.72rem] text-ink/60 file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-3 file:py-1.5 file:text-[0.7rem] file:font-semibold file:text-cream hover:file:bg-forest-deep"
+              />
+              <p className="mt-1.5 text-[0.68rem] leading-relaxed text-ink/40">
+                JPG, PNG, WebP, GIF or AVIF up to 8 MB. The photo is published with this entry.
+              </p>
+              {state.errors?.coverUpload && (
+                <p className="mt-1 text-xs text-clay">{state.errors.coverUpload}</p>
+              )}
             </div>
 
             <label htmlFor="imageAlt" className={`${labelClass} mt-4`}>Image description (alt text)</label>
@@ -214,7 +248,7 @@ export function PostForm({ post }: { post?: Post }) {
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-ink/10 bg-sand">
               {coverImage ? (
                 <Image
-                  src={coverImage}
+                  src={preview}
                   alt="Cover preview"
                   fill
                   sizes="200px"

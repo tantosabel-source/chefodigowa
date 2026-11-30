@@ -1,40 +1,29 @@
-import { desc, eq } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 
 import seedData from "@/data/posts.json";
 import { db } from "@/db";
-import { messages, posts, subscribers, type Post } from "@/db/schema";
+import { messages, type Post } from "@/db/schema";
+import { readPosts, type ContentPost } from "@/lib/content-store";
 
-type SeedPost = {
-  slug: string;
-  title: string;
-  kind: string;
-  category: string;
-  excerpt: string;
-  coverImage: string;
-  imageAlt: string;
-  body: string;
-  ingredients: string[];
-  steps: string[];
-  tags: string[];
-  prepTime: string;
-  cookTime: string;
-  servings: string;
-  difficulty: string;
-  featured: boolean;
-  published: boolean;
-  publishedAt: string;
-};
+type SeedPost = ContentPost;
 
 const seeds = seedData as SeedPost[];
 
-export const fallbackPosts: Post[] = seeds.map((seed, index) => ({
-  ...seed,
-  id: index + 1,
-  difficulty: seed.difficulty || "Guide",
-  publishedAt: new Date(seed.publishedAt),
-  createdAt: new Date(seed.publishedAt),
-  updatedAt: new Date(seed.publishedAt),
-}));
+function toPost(record: ContentPost, index: number): Post {
+  const parsed = new Date(record.publishedAt);
+  const publishedAt = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+
+  return {
+    ...record,
+    id: index + 1,
+    difficulty: record.difficulty || (record.kind === "recipe" ? "Easy" : "Guide"),
+    publishedAt,
+    createdAt: publishedAt,
+    updatedAt: publishedAt,
+  };
+}
+
+export const fallbackPosts: Post[] = seeds.map(toPost);
 
 export type PostKind = "recipe" | "journal";
 
@@ -45,27 +34,17 @@ export function sortPosts(list: Post[]): Post[] {
   });
 }
 
+async function loadPosts(): Promise<Post[]> {
+  const records = await readPosts();
+  return records.length > 0 ? records.map(toPost) : fallbackPosts;
+}
+
 /**
- * Published posts, newest (and featured) first. Falls back to the bundled
- * seed content if the database has not been provisioned yet, so the public
- * site is never empty.
+ * Published posts, newest (and featured) first. Content comes from the project
+ * JSON so the public site works without a database on both Vercel and cPanel.
  */
 export async function getPublishedPosts(): Promise<Post[]> {
-  try {
-    const rows = await db
-      .select()
-      .from(posts)
-      .where(eq(posts.published, true))
-      .orderBy(desc(posts.featured), desc(posts.publishedAt));
-
-    if (rows.length === 0) {
-      return sortPosts(fallbackPosts.filter((post) => post.published));
-    }
-
-    return rows;
-  } catch {
-    return sortPosts(fallbackPosts.filter((post) => post.published));
-  }
+  return sortPosts((await loadPosts()).filter((post) => post.published));
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
@@ -135,20 +114,23 @@ export function parseBody(body: string): { type: "heading" | "paragraph"; text: 
 
 export async function getAdminPosts(): Promise<{ rows: Post[]; error: boolean }> {
   try {
-    const rows = await db.select().from(posts).orderBy(desc(posts.publishedAt));
+    const rows = [...(await loadPosts())].sort(
+      (a, b) => b.publishedAt.getTime() - a.publishedAt.getTime(),
+    );
     return { rows, error: false };
   } catch {
-    return { rows: [], error: true };
+    return { rows: fallbackPosts, error: true };
   }
 }
 
 export async function getAdminPost(id: number): Promise<Post | null> {
-  try {
-    const rows = await db.select().from(posts).where(eq(posts.id, id)).limit(1);
-    return rows[0] ?? null;
-  } catch {
-    return null;
-  }
+  const posts = await loadPosts();
+  return posts.find((post) => post.id === id) ?? null;
+}
+
+export async function getAdminPostBySlug(slug: string): Promise<Post | null> {
+  const posts = await loadPosts();
+  return posts.find((post) => post.slug === slug) ?? null;
 }
 
 export async function getAdminMessages() {
@@ -157,37 +139,5 @@ export async function getAdminMessages() {
     return { rows, error: false };
   } catch {
     return { rows: [], error: true };
-  }
-}
-
-export async function getDashboardStats() {
-  try {
-    const [postRows, messageRows, subscriberRows] = await Promise.all([
-      db.select().from(posts),
-      db.select().from(messages),
-      db.select().from(subscribers),
-    ]);
-
-    return {
-      totalPosts: postRows.length,
-      publishedPosts: postRows.filter((post) => post.published).length,
-      recipes: postRows.filter((post) => post.kind === "recipe").length,
-      journal: postRows.filter((post) => post.kind === "journal").length,
-      messages: messageRows.length,
-      unhandledMessages: messageRows.filter((message) => !message.handled).length,
-      subscribers: subscriberRows.length,
-      error: false,
-    };
-  } catch {
-    return {
-      totalPosts: 0,
-      publishedPosts: 0,
-      recipes: 0,
-      journal: 0,
-      messages: 0,
-      unhandledMessages: 0,
-      subscribers: 0,
-      error: true,
-    };
   }
 }

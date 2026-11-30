@@ -9,7 +9,7 @@ import { imageBank, site } from "@/lib/site";
 
 export const metadata = {
   title: "Chef studio login",
-  description: "Private dashboard for managing recipes, journal entries and messages.",
+  description: "Private dashboard for managing recipes and journal entries.",
 };
 
 export default async function AdminLoginPage() {
@@ -42,23 +42,11 @@ export default async function AdminLoginPage() {
             Welcome back to the studio
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-ink/60">
-            Sign in to publish recipes, update the journal and read messages from the contact
-            page.
+            Sign in to publish recipes, update the journal and keep the website current.
           </p>
 
           <div className="mt-7">
             <LoginForm />
-          </div>
-
-          <div className="mt-5 rounded-xl border border-dashed border-clay/35 bg-clay/5 px-4 py-3">
-            <p className="text-[0.7rem] leading-relaxed text-ink/55">
-              <span className="font-semibold text-clay">Preview access:</span> use{" "}
-              <code className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-[0.7rem]">
-                chefodi2026
-              </code>{" "}
-              to explore the dashboard. Set an <code className="font-mono">ADMIN_PASSWORD</code>{" "}
-              environment variable to secure it properly.
-            </p>
           </div>
 
           <Link

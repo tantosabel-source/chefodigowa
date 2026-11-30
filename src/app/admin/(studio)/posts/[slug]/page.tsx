@@ -4,18 +4,15 @@ import { notFound } from "next/navigation";
 import { deletePostAction } from "@/app/actions/admin";
 import { ConfirmDelete } from "@/components/admin/confirm-submit";
 import { PostForm } from "@/components/admin/post-form";
-import { getAdminPost } from "@/lib/posts";
+import { getAdminPostBySlug } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
-type PageProps = { params: Promise<{ id: string }> };
+type PageProps = { params: Promise<{ slug: string }> };
 
 export default async function EditPostPage({ params }: PageProps) {
-  const { id } = await params;
-  const numericId = Number(id);
-  if (!Number.isFinite(numericId)) notFound();
-
-  const post = await getAdminPost(numericId);
+  const { slug } = await params;
+  const post = await getAdminPostBySlug(decodeURIComponent(slug));
   if (!post) notFound();
 
   return (
@@ -46,7 +43,7 @@ export default async function EditPostPage({ params }: PageProps) {
           </p>
         </div>
         <form action={deletePostAction}>
-          <input type="hidden" name="id" value={post.id} />
+          <input type="hidden" name="slug" value={post.slug} />
           <ConfirmDelete
             label="Delete entry"
             className="rounded-full bg-clay px-4 py-2.5 text-[0.75rem] font-semibold text-cream transition-colors hover:bg-clay-deep"

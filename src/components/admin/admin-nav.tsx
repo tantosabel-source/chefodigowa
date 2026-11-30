@@ -4,15 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { logoutAction } from "@/app/actions/admin";
-import { ArrowUpRight, Book, Grid, Inbox, LogOut, Plus } from "@/components/icons";
+import { ArrowUpRight, Book, Grid, LogOut, Plus } from "@/components/icons";
 
 const links = [
   { href: "/admin", label: "Overview", icon: Grid },
   { href: "/admin/posts", label: "Recipes & journal", icon: Book },
-  { href: "/admin/messages", label: "Inbox", icon: Inbox },
 ];
 
-export function AdminNav({ unread }: { unread: number }) {
+export function AdminNav() {
   const pathname = usePathname();
 
   return (
@@ -31,15 +30,6 @@ export function AdminNav({ unread }: { unread: number }) {
             >
               <link.icon className="h-4 w-4" />
               <span className="flex-1">{link.label}</span>
-              {link.href === "/admin/messages" && unread > 0 && (
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[0.62rem] ${
-                    active ? "bg-gold text-forest-deep" : "bg-clay text-cream"
-                  }`}
-                >
-                  {unread}
-                </span>
-              )}
             </Link>
           );
         })}
@@ -53,7 +43,7 @@ export function AdminNav({ unread }: { unread: number }) {
         New entry
       </Link>
 
-      <div className="mt-3 hidden flex-col gap-1 rounded-2xl border border-ink/10 bg-white/40 p-2 lg:flex">
+      <div className="mt-3 flex flex-col gap-1 rounded-2xl border border-ink/10 bg-white/40 p-2">
         <Link
           href="/"
           target="_blank"

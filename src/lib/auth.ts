@@ -5,7 +5,12 @@ const SESSION_COOKIE = "odi_admin_session";
 const SESSION_VALUE = "chef-dashboard-v1";
 
 function adminPassword(): string {
-  return process.env.ADMIN_PASSWORD ?? "chefodi2026";
+  const configured = process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ADMIN_PASSWORD is required in production");
+  }
+  return "chefodi2026";
 }
 
 function sign(value: string): string {

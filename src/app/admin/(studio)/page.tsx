@@ -4,37 +4,38 @@ import {
   ArrowUpRight,
   Book,
   Eye,
-  Inbox,
   Pencil,
   Plus,
   Sparkle,
 } from "@/components/icons";
-import { formatDateTime, formatShortDate } from "@/lib/format";
-import { getAdminMessages, getAdminPosts, getDashboardStats } from "@/lib/posts";
+import { formatShortDate } from "@/lib/format";
+import { getAdminPosts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const stats = await getDashboardStats();
-  const { rows: postRows } = await getAdminPosts();
-  const { rows: messageRows } = await getAdminMessages();
+  const { rows, error } = await getAdminPosts();
 
-  const recentPosts = postRows.slice(0, 5);
-  const recentMessages = messageRows.slice(0, 4);
+  const stats = {
+    total: rows.length,
+    published: rows.filter((post) => post.published).length,
+    recipes: rows.filter((post) => post.kind === "recipe").length,
+    journal: rows.filter((post) => post.kind === "journal").length,
+  };
+  const recentPosts = rows.slice(0, 5);
 
   const cards = [
-    { label: "Total entries", value: stats.totalPosts, icon: Book, hint: `${stats.recipes} recipes · ${stats.journal} journal` },
-    { label: "Published", value: stats.publishedPosts, icon: Eye, hint: "Live on the website" },
-    { label: "Unread messages", value: stats.unhandledMessages, icon: Inbox, hint: `${stats.messages} total enquiries` },
-    { label: "Subscribers", value: stats.subscribers, icon: Sparkle, hint: "Kitchen letter sign-ups" },
+    { label: "Total entries", value: stats.total, hint: "Recipes and journal posts", icon: Book },
+    { label: "Published", value: stats.published, hint: "Live on the website", icon: Eye },
+    { label: "Recipes", value: stats.recipes, hint: "With ingredients and method", icon: Sparkle },
+    { label: "Journal", value: stats.journal, hint: "Stories and field notes", icon: Pencil },
   ];
 
   return (
     <div className="space-y-6">
-      {stats.error && (
-        <div className="rounded-xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-deep">
-          The database is not reachable yet, so stats are hidden. Once PostgreSQL is provisioned
-          and the schema pushed, everything here will populate.
+      {error && (
+        <div className="rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm text-ink/70">
+          Content could not be read just now, so the bundled copy is shown. Refresh to try again.
         </div>
       )}
 
@@ -53,7 +54,7 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
         <section className="rounded-2xl border border-ink/10 bg-white/60 p-5">
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -83,7 +84,7 @@ export default async function AdminDashboardPage() {
           ) : (
             <ul className="mt-4 divide-y divide-ink/8">
               {recentPosts.map((post) => (
-                <li key={post.id} className="flex items-center justify-between gap-3 py-3">
+                <li key={post.slug} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-forest">{post.title}</p>
                     <p className="mt-0.5 text-[0.7rem] text-ink/45">
@@ -93,7 +94,7 @@ export default async function AdminDashboardPage() {
                     </p>
                   </div>
                   <Link
-                    href={`/admin/posts/${post.id}`}
+                    href={`/admin/posts/${encodeURIComponent(post.slug)}`}
                     className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ink/15 px-3 py-1.5 text-[0.68rem] font-semibold text-forest hover:border-clay hover:text-clay"
                   >
                     <Pencil className="h-3 w-3" />
@@ -113,50 +114,19 @@ export default async function AdminDashboardPage() {
           </Link>
         </section>
 
-        <section className="rounded-2xl border border-ink/10 bg-white/60 p-5">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="eyebrow text-clay">Contact form</p>
-              <h2 className="mt-1 font-display text-xl text-forest">Latest messages</h2>
-            </div>
-            <Link
-              href="/admin/messages"
-              className="text-[0.7rem] font-semibold text-forest hover:text-clay"
-            >
-              Open inbox
-            </Link>
+        <section className="rounded-2xl border border-ink/10 bg-cream-deep/50 p-5">
+          <p className="eyebrow text-clay">How publishing works</p>
+          <h2 className="mt-1 font-display text-xl text-forest">One studio, one website</h2>
+          <p className="mt-3 text-[0.8rem] leading-relaxed text-ink/60">
+            Entries and uploaded photos are saved into this project. On Vercel, each save pushes a
+            small commit and the site rebuilds automatically. On cPanel, the same studio writes
+            straight to the site files instead.
+          </p>
+          <div className="mt-4 space-y-2 rounded-xl bg-white/60 p-4 text-[0.75rem] leading-relaxed text-ink/60">
+            <p><span className="font-semibold text-forest">Edit:</span> change the words, photo, category or date.</p>
+            <p><span className="font-semibold text-forest">Create:</span> add a new recipe or journal post.</p>
+            <p><span className="font-semibold text-forest">Control:</span> publish, unpublish, feature or delete.</p>
           </div>
-
-          {recentMessages.length === 0 ? (
-            <p className="mt-6 rounded-xl border border-dashed border-ink/15 px-4 py-8 text-center text-sm text-ink/50">
-              No messages yet. Notes sent from the contact page land here.
-            </p>
-          ) : (
-            <ul className="mt-4 divide-y divide-ink/8">
-              {recentMessages.map((message) => (
-                <li key={message.id} className="py-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-forest">{message.name}</p>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[0.6rem] font-semibold ${
-                        message.handled
-                          ? "bg-olive/20 text-forest"
-                          : "bg-clay/12 text-clay-deep"
-                      }`}
-                    >
-                      {message.handled ? "Handled" : "New"}
-                    </span>
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-[0.78rem] leading-relaxed text-ink/55">
-                    {message.message}
-                  </p>
-                  <p className="mt-1 text-[0.65rem] uppercase tracking-[0.1em] text-ink/35">
-                    {message.topic} · {formatDateTime(message.createdAt)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
         </section>
       </div>
 
@@ -173,8 +143,8 @@ export default async function AdminDashboardPage() {
               text: "Set the type to Journal. Use blank lines between paragraphs and start a line with ## for a subheading.",
             },
             {
-              title: "Keep it current",
-              text: "Toggle Featured on up to three posts to control what appears on the home page.",
+              title: "Change a photo",
+              text: "Paste an image URL, pick a quick image, or upload a photo directly in the Cover image section.",
             },
           ].map((tip) => (
             <div key={tip.title} className="rounded-xl bg-white/60 p-4">
