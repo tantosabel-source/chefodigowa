@@ -15,3 +15,4 @@ yarn-error.log*
 
 .vercel
 .env*
+src/data/analytics.json

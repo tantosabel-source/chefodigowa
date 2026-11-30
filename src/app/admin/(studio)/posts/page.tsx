@@ -7,6 +7,7 @@ import {
 } from "@/app/actions/admin";
 import { ConfirmDelete } from "@/components/admin/confirm-submit";
 import { ArrowUpRight, Eye, EyeOff, Pencil, Plus, Search } from "@/components/icons";
+import { getAnalytics } from "@/lib/analytics";
 import { formatShortDate } from "@/lib/format";
 import { getAdminPosts } from "@/lib/posts";
 
@@ -25,6 +26,7 @@ type PageProps = {
 export default async function AdminPostsPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const { rows, error } = await getAdminPosts();
+  const analytics = await getAnalytics();
 
   const query = (params.q ?? "").toLowerCase();
   const filtered = query
@@ -146,6 +148,10 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                         Featured
                       </span>
                     )}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-forest/8 px-2 py-0.5 text-[0.6rem] font-semibold text-forest/70">
+                      <Eye className="h-3 w-3" />
+                      {analytics.postViews[post.slug] ?? 0}
+                    </span>
                   </div>
                   <p className="mt-1.5 truncate font-display text-lg leading-tight text-forest">
                     {post.title}

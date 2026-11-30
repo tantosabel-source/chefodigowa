@@ -45,4 +45,14 @@ GitHub, so no redeploy is needed. Keep regular backups of the project folder.
 - Ingredients and method steps are one item per line. Body paragraphs are separated by a blank
   line; start a line with `##` for a subheading.
 
+## Audience analytics
+
+The studio dashboard shows total visits, today's visits, post reads and the most-read posts. Public
+pages report one visit per browser per day, and one read per post per browser per day, so refreshes
+do not inflate the numbers.
+
+On Vercel, counts live in a private Vercel Blob file (`studio/analytics.json`) already linked to
+this project through `BLOB_READ_WRITE_TOKEN`. On cPanel with `CONTENT_STORAGE=local`, counts are
+written to `src/data/analytics.json` on disk; make sure the Node.js user can write there.
+
 The contact inbox still uses PostgreSQL. It is separate from recipe and journal publishing.

@@ -7,14 +7,25 @@ import {
   Pencil,
   Plus,
   Sparkle,
+  Users,
 } from "@/components/icons";
-import { formatShortDate } from "@/lib/format";
+import { formatDate, formatShortDate } from "@/lib/format";
+import { getAnalytics } from "@/lib/analytics";
 import { getAdminPosts } from "@/lib/posts";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const { rows, error } = await getAdminPosts();
+  const analytics = await getAnalytics();
+
+  const today = new Date().toISOString().slice(0, 10);
+  const totalPostViews = Object.values(analytics.postViews).reduce((sum, value) => sum + value, 0);
+  const topPosts = rows
+    .map((post) => ({ post, views: analytics.postViews[post.slug] ?? 0 }))
+    .filter((entry) => entry.views > 0)
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 4);
 
   const stats = {
     total: rows.length,
@@ -53,6 +64,74 @@ export default async function AdminDashboardPage() {
           </div>
         ))}
       </div>
+
+      <section className="overflow-hidden rounded-2xl border border-forest bg-forest p-5 text-cream shadow-[0_18px_45px_rgba(23,51,42,0.16)] sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-gold">
+              Audience
+            </p>
+            <h2 className="mt-1 font-display text-2xl text-cream">Visits & reading</h2>
+            <p className="mt-1 text-[0.72rem] text-cream/60">
+              A simple count of people opening the platform and the posts they read.
+            </p>
+          </div>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cream/10 text-gold">
+            <Users className="h-5 w-5" />
+          </span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { label: "Total visits", value: analytics.visits },
+            { label: "Today", value: analytics.daily[today] ?? 0 },
+            { label: "Post reads", value: totalPostViews },
+            { label: "Days tracked", value: Object.keys(analytics.daily).length },
+          ].map((item) => (
+            <div key={item.label} className="rounded-xl bg-cream/8 px-3.5 py-3">
+              <p className="text-[0.6rem] uppercase tracking-[0.12em] text-cream/50">{item.label}</p>
+              <p className="mt-1.5 font-display text-2xl leading-none text-cream">{item.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 rounded-xl bg-cream/8 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-cream/60">
+              Most-read posts
+            </p>
+            <span className="text-[0.62rem] text-cream/40">
+              Updated {analytics.updatedAt === "1970-01-01T00:00:00.000Z" ? "—" : formatDate(analytics.updatedAt)}
+            </span>
+          </div>
+
+          {topPosts.length === 0 ? (
+            <p className="py-4 text-[0.75rem] text-cream/55">
+              No post reads yet. Counts appear here after visitors open a recipe or journal post.
+            </p>
+          ) : (
+            <ul className="mt-3 space-y-2">
+              {topPosts.map(({ post, views }) => (
+                <li key={post.slug} className="flex items-center justify-between gap-3">
+                  <Link
+                    href={`/admin/posts/${encodeURIComponent(post.slug)}`}
+                    className="min-w-0 truncate text-[0.78rem] font-medium text-cream/90 hover:text-gold"
+                  >
+                    {post.title}
+                  </Link>
+                  <span className="shrink-0 rounded-full bg-gold/20 px-2 py-0.5 text-[0.66rem] font-semibold text-gold">
+                    {views} {views === 1 ? "read" : "reads"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <p className="mt-3 text-[0.62rem] text-cream/40">
+          One visit per browser per day. Reading counts begin from visits after this dashboard was added.
+        </p>
+      </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
         <section className="rounded-2xl border border-ink/10 bg-white/60 p-5">
