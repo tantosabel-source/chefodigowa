@@ -426,46 +426,42 @@
     "publishedAt": "2026-02-06T09:00:00.000Z"
   },
   {
-    "slug": "teff-sorghum-croquettes-isombe-sauce",
-    "title": "Teff & Sorghum Croquettes with Greens",
+    "slug": "crispy-sorghum-teff-chickpea-croquette",
+    "title": "Teff & Sorghum , Chickpea Croquettes",
     "kind": "recipe",
     "category": "Plant Forward",
     "excerpt": "Crisp croquettes made with teff, sorghum and millet over a spinach sauce, inspired by Chef Odi’s Culinary Village demonstration.",
-    "coverImage": "https://images.pexels.com/photos/34227756/pexels-photo-34227756.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "A colourful grain bowl with grilled vegetables and fresh greens",
-    "body": "At the Culinary Village in Kigali, Odi cooked croquettes made from sorghum, millet and teff, served with isombe. This home-kitchen adaptation uses spinach in its sauce, rather than the cassava leaves used in the original dish.\n\n## Make it ahead\n\nCook the grains until tender, mix them with mashed beans and chill the mixture completely before shaping. Fry the croquettes just before serving and spoon them over warm greens.",
+    "coverImage": "/images/uploads/1796676521153-whatsapp-image-2026-12-07-at-23.23.57.jpeg",
+    "imageAlt": "Berbere-spiced tomato relish, Gomen, Baobab-Moringa glaze, Pumpkin-seed dukka",
+    "body": "At the Culinary Village in Kigali, Odi cooked croquettes made from sorghum, millet and teff. This home-kitchen adaptation uses gomen in its sauce, rather than the cassava leaves used in the original dish.\r\n\r\n## Make it ahead",
     "ingredients": [
-      "100 g teff",
-      "100 g sorghum, soaked overnight",
-      "100 g millet",
-      "600 ml water or vegetable stock",
-      "1 tsp fine sea salt",
-      "200 g cooked white beans, mashed (or 1 large potato, mashed)",
-      "1 tsp smoked paprika",
-      "1 tbsp grated ginger",
-      "2 spring onions, finely sliced",
-      "Neutral oil, for frying",
-      "For the greens: 300 g spinach, finely chopped",
-      "1 onion, finely diced",
-      "2 tbsp palm oil or olive oil",
-      "2 garlic cloves, grated",
-      "1 green chilli, chopped",
-      "2 tbsp ground peanuts",
-      "Salt, to taste"
+      "½ Sorghum",
+      "½ Teff",
+      "1 ½ Chickpeas",
+      "4 cups Moringa Leaves (mix with 1 cup amaranth)",
+      "3 tbsp Baobab powder",
+      "2tbsp Honey",
+      "2 tbsp Pumpkin",
+      "3 Local Gomen Leaves",
+      "2g Grated Ginger",
+      "2 tbsp Lemon Juice",
+      "1 Onion Diced",
+      "2 Cloves Garlic Minced",
+      "Salt & Papper",
+      "Olive Oil"
     ],
     "steps": [
-      "Simmer the sorghum in 300 ml of the water for 35 to 40 minutes until tender, then drain well. Cook the teff and millet together in the remaining water for 15 minutes, then rest off the heat for 5 minutes.",
-      "Combine all three grains with the salt, mashed beans, paprika, ginger and spring onions. Mix firmly — you want a cohesive, slightly sticky dough. Cool completely in the fridge for at least 30 minutes.",
-      "For the sauce, warm the oil and soften the onion for 6 minutes. Add the garlic and chilli. Stir in the spinach and cook until wilted and tender. Stir in the ground peanuts, season and keep warm.",
-      "Shape the chilled grain mix into 12 small croquettes. Roll them lightly between your palms so they hold together.",
-      "Heat 3 cm of oil to 170°C. Fry the croquettes in small batches for 3 to 4 minutes, until deep gold and crisp. Drain on a rack, never on paper, so they stay crisp.",
-      "Spoon the greens onto plates, sit the croquettes on top, and finish with ground peanuts and coriander."
+      "1.\tCroquettes",
+      "Mix cooked sorghum, teff, mashed chickpeas, flour, onion, garlic, ginger, herbs and spices until the mixture holds together. Rest 15 minutes in the fridge. Shape into croquettes, lightly coat in flour, then pan-fry, shallow-fry or air-fry until deep golden and crisp.",
+      "2.\tMoringa greens",
+      "Sauté onion, garlic, ginger and in oil until fragrant. Add moringa leaves and a splash of water. Wilt quickly (1–2 minutes) so the leaves stay bright. Finish with salt and a squeeze of lemon. Keep 1tbsp and puree",
+      "3.\tBaobab glaze",
+      "Whisk baobab powder with 1tbsp pureed moringa, lemon, honey, garlic, salt, and enough water to make a smooth, pourable glaze. Warm gently if desired."
     ],
     "tags": [
       "Indigenous crops",
       "Plant based",
-      "Rwanda-inspired",
-      "Chefs' Manifesto"
+      "Rwanda-inspired"
     ],
     "prepTime": "25 mins",
     "cookTime": "55 mins",
@@ -473,7 +469,7 @@
     "difficulty": "Medium",
     "featured": true,
     "published": true,
-    "publishedAt": "2026-02-20T09:00:00.000Z"
+    "publishedAt": "2026-02-20"
   },
   {
     "slug": "jerk-cauliflower-steak-with-vegetable-ragu",
