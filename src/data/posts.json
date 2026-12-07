@@ -555,7 +555,7 @@
     "servings": "Serves 3",
     "difficulty": "Easy",
     "featured": false,
-    "published": true,
+    "published": false,
     "publishedAt": "2026-02-27T09:00:00.000Z"
   }
 ]
