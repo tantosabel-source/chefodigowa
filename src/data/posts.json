@@ -98,56 +98,6 @@
     "publishedAt": "2026-01-04T09:00:00.000Z"
   },
   {
-    "slug": "misir-wot-gomen-teff-injera",
-    "title": "Misir Wot & Gomen with Teff Injera",
-    "kind": "recipe",
-    "category": "Plant Forward",
-    "excerpt": "Two of Ethiopia's most generous plant-based stews, cooked side by side and scooped up with sour, spongy teff injera.",
-    "coverImage": "https://images.pexels.com/photos/13994299/pexels-photo-13994299.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "A generous platter of African stews, rice and vegetables served on a wooden tray",
-    "body": "The Ethiopian table taught me that plant-based eating does not need a label or a compromise. A fasting platter — served on injera, eaten with your hands — is one of the most complete, most joyful meals I know.\n\nMisir wot is red lentils cooked down with berbere and onion until they are almost jammy. Gomen is collard greens, slow and soft, with ginger and garlic. Together they cover protein, iron, fibre and a serious amount of flavour, with no meat on the table.\n\n## About the injera\n\nTraditional injera needs a teff starter and two to three days of fermentation. If you have a reliable Ethiopian bakery nearby, buy it — good injera is a craft. If you want to make it at home, start with a 100% teff flour batter, keep it somewhere warm, and be patient. The sourness you are looking for is time, not vinegar.\n\n## Make it a platter\n\nServe with a spoon of cool ayib or yoghurt, a handful of raw onion and green chilli, and a simple beet salad. The point is contrast: hot and cool, soft and sharp, red and green.",
-    "ingredients": [
-      "For the misir wot: 250 g red lentils, rinsed",
-      "2 large onions, finely diced",
-      "3 tbsp niter kibbeh or olive oil",
-      "2 tbsp berbere",
-      "3 garlic cloves, grated",
-      "1 tbsp grated ginger",
-      "2 tbsp tomato paste",
-      "1.2 litres hot water or vegetable stock",
-      "Salt, to taste",
-      "For the gomen: 500 g collard greens, stems removed and shredded",
-      "2 tbsp niter kibbeh or olive oil",
-      "1 onion, finely sliced",
-      "3 garlic cloves, grated",
-      "1 tbsp grated ginger",
-      "1 tsp ground cardamom",
-      "1 green chilli, sliced",
-      "To serve: 6 teff injera, yoghurt, sliced raw onion, green chilli and lemon"
-    ],
-    "steps": [
-      "Start the wot. Cook the onion in a dry pot over a medium heat for 5 minutes, then add the fat and a pinch of salt. Cook for another 5 minutes until translucent — dry-cooking the onion first builds sweetness without extra oil.",
-      "Add the garlic, ginger and tomato paste and stir for 2 minutes. Add the berbere and cook for 1 minute more, stirring constantly so it does not catch.",
-      "Tip in the lentils and hot water. Simmer, partially covered, for 25 to 30 minutes, stirring now and then, until the lentils have collapsed into a thick stew. Top up with hot water if it gets too tight. Season with salt.",
-      "For the gomen, warm the fat in a wide pan and soften the onion for 6 minutes. Add the garlic, ginger, cardamom and chilli and stir for 1 minute.",
-      "Add the collards in handfuls, tossing as they wilt. Add a splash of water, cover and cook gently for 15 to 20 minutes until tender and glossy. Season well.",
-      "Spread the injera over a large platter, spoon the misir wot and gomen on top, and add yoghurt, raw onion, chilli and lemon at the edges. Eat with your right hand, folding as you go."
-    ],
-    "tags": [
-      "Vegan",
-      "Ethiopian",
-      "Lentils",
-      "Crowd pleaser"
-    ],
-    "prepTime": "25 mins",
-    "cookTime": "45 mins",
-    "servings": "Serves 4",
-    "difficulty": "Medium",
-    "featured": false,
-    "published": true,
-    "publishedAt": "2025-12-12T09:00:00.000Z"
-  },
-  {
     "slug": "suya-chicken-fonio-grain-bowl",
     "title": "Suya-Spiced Chicken & Fonio Grain Bowl",
     "kind": "recipe",
