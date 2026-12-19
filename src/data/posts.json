@@ -190,50 +190,6 @@
     "publishedAt": "2025-10-30T09:00:00.000Z"
   },
   {
-    "slug": "hibiscus-mango-coconut-chia-parfait",
-    "title": "Hibiscus, Mango & Coconut Chia Parfait",
-    "kind": "recipe",
-    "category": "Sweet Things",
-    "excerpt": "Zobo hibiscus syrup, coconut chia and ripe mango in a glass — a dessert that is quietly full of fibre and entirely worth a second spoon.",
-    "coverImage": "https://images.pexels.com/photos/33523067/pexels-photo-33523067.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "Close-up of a chef garnishing a layered chocolate and fruit dessert",
-    "body": "Hibiscus is the ingredient my kitchen never runs out of. In West Africa we drink it as zobo, cooled and spiced with ginger and cloves. Here I reduce the same drink into a syrup and use it twice — in the cream and as a ruby drizzle over the top.\n\nThis is a dessert built on contrast: creamy coconut, tart hibiscus, sweet mango and the gentle pop of chia. It needs to be made ahead, which is exactly what you want in a dessert.\n\n## Sober about sweetness\n\nI use only as much sugar as the fruit needs. A ripe mango is already dessert. If yours is underripe, let the fruit sit for a day with the lime juice and a teaspoon of sugar before you assemble.",
-    "ingredients": [
-      "40 g dried hibiscus petals",
-      "300 ml water",
-      "2 tbsp honey or light brown sugar",
-      "2 cloves",
-      "1 small piece ginger, sliced",
-      "400 ml coconut milk (or a 60/40 mix with yoghurt)",
-      "4 tbsp chia seeds",
-      "1 tsp vanilla extract",
-      "2 ripe mangoes, half blended into a puree and half diced",
-      "Juice and zest of 1 lime",
-      "2 tbsp toasted coconut flakes",
-      "Small mint leaves, to finish"
-    ],
-    "steps": [
-      "Simmer the hibiscus, water, honey, cloves and ginger for 10 minutes, then strain. Reduce the liquid to about 120 ml so it is syrupy. Cool completely.",
-      "Stir the chia into the coconut milk with the vanilla and 2 tablespoons of the hibiscus syrup. Leave for 15 minutes, stir again to break up any clumps, then chill for at least 2 hours or overnight.",
-      "Toss the diced mango with lime juice and zest.",
-      "Build four glasses: a spoon of mango puree, a layer of chia, the diced mango, then another layer of chia.",
-      "Finish with hibiscus syrup, toasted coconut, lime zest and mint. Serve cold."
-    ],
-    "tags": [
-      "Dessert",
-      "Hibiscus",
-      "Make ahead",
-      "Dairy-free"
-    ],
-    "prepTime": "20 mins",
-    "cookTime": "15 mins",
-    "servings": "Makes 4 glasses",
-    "difficulty": "Easy",
-    "featured": false,
-    "published": true,
-    "publishedAt": "2025-10-09T09:00:00.000Z"
-  },
-  {
     "slug": "cooking-with-marcus-samuelsson-identity-on-a-plate",
     "title": "Cooking with Students in Kigali Rwanda",
     "kind": "journal",
