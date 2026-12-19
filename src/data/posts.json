@@ -50,54 +50,6 @@
     "publishedAt": "2026-01-18T09:00:00.000Z"
   },
   {
-    "slug": "berbere-roasted-fish-citrus-herb-salad",
-    "title": "Berbere-Roasted Fish with Citrus Herb Salad",
-    "kind": "recipe",
-    "category": "From the Sea",
-    "excerpt": "A whole fish rubbed in berbere and olive oil, roasted hot and fast, then laid over a sharp citrus salad. Twenty minutes of work, one memorable table.",
-    "coverImage": "https://images.pexels.com/photos/16627892/pexels-photo-16627892.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "Whole roasted fish with herbs, lemon and vegetables on a plate",
-    "body": "This is the dish I cook when I want people to stop talking and start eating. It is built from two ideas: the deep, warm heat of berbere against the clean acidity of citrus, and a hot oven that respects the fish enough to leave it alone.\n\nAsk your fishmonger to clean and score the fish, and to scale it if the skin is heavy. Scoring matters — it lets the spice paste reach the flesh and helps a thick fish cook evenly. I keep the head on because it protects the moisture and because it looks like dinner, not a fillet.\n\n## On the berbere\n\nBerbere varies wildly from kitchen to kitchen. Taste yours first. If it is very hot, use less and add more paprika. If it is heavy on fenugreek or cardamom, a little honey in the paste will round it out. There is no shame in buying a blend you trust.\n\n## Serving\n\nThe salad below is deliberately sharp. With grilled flatbread, roasted sweet potato or a spoon of cool yoghurt, this is a complete plate — protein, greens, healthy fat and acid, all in balance.",
-    "ingredients": [
-      "1 whole sea bass or bream, about 1.2 kg, cleaned and scored",
-      "2 tbsp berbere spice blend",
-      "3 tbsp olive oil",
-      "3 garlic cloves, grated",
-      "1 tsp honey",
-      "1 tsp fine sea salt",
-      "1 lemon, half juiced and half sliced",
-      "For the salad: 2 oranges, peeled and sliced into rounds",
-      "1 small red onion, very thinly sliced",
-      "1 fennel bulb, shaved (or 2 celery stalks)",
-      "1 handful each flat-leaf parsley and mint",
-      "2 tbsp olive oil",
-      "1 tbsp lemon juice",
-      "1 tsp toasted cumin seeds",
-      "Sea salt and black pepper"
-    ],
-    "steps": [
-      "Heat the oven to 220°C (200°C fan). Line a large tray with baking paper.",
-      "Mix the berbere, olive oil, garlic, honey, salt and lemon juice into a loose paste.",
-      "Pat the fish dry inside and out. Rub the paste all over, working it into the scored flesh and the cavity. Stuff the cavity with the lemon slices.",
-      "Roast for 18 to 22 minutes, until the skin is crisp and the flesh at the thickest point flakes away from the bone. Let it rest for 5 minutes — no shortcuts here.",
-      "While the fish roasts, soak the sliced onion in cold water for 5 minutes, then drain. Toss with the orange, fennel, herbs, olive oil, lemon juice and cumin. Season lightly.",
-      "Lay the fish on a platter, spoon the salad and its juices around it, and finish with a final drizzle of olive oil and cracked pepper."
-    ],
-    "tags": [
-      "Ethiopian-inspired",
-      "High protein",
-      "Weeknight",
-      "Gluten-free"
-    ],
-    "prepTime": "20 mins",
-    "cookTime": "25 mins",
-    "servings": "Serves 4",
-    "difficulty": "Easy",
-    "featured": true,
-    "published": true,
-    "publishedAt": "2026-01-04T09:00:00.000Z"
-  },
-  {
     "slug": "suya-chicken-fonio-grain-bowl",
     "title": "Suya-Spiced Chicken & Fonio Grain Bowl",
     "kind": "recipe",
