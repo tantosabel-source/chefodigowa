@@ -50,54 +50,6 @@
     "publishedAt": "2026-01-18T09:00:00.000Z"
   },
   {
-    "slug": "suya-chicken-fonio-grain-bowl",
-    "title": "Suya-Spiced Chicken & Fonio Grain Bowl",
-    "kind": "recipe",
-    "category": "Grills & Roasts",
-    "excerpt": "Yaji spice, charred chicken and ancient West African fonio — the lunch bowl I make on repeat, built for energy rather than heaviness.",
-    "coverImage": "https://images.pexels.com/photos/2741448/pexels-photo-2741448.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "A colourful grain bowl with grilled chicken, quinoa, vegetables and seeds",
-    "body": "Fonio is one of the oldest grains in West Africa and one of the fastest to cook — three minutes, if you treat it kindly. It has a delicate, nutty flavour, a low glycaemic index and more than enough personality to carry a spice-heavy bowl like this one.\n\nSuya spice, or yaji, is the point of the whole plate: groundnut, chilli, ginger, garlic, paprika and a warm hum of clove and cinnamon. I use it twice — once as a marinade and once as a finishing dust so the flavour stays bright.\n\n## The build\n\nA good grain bowl needs five things: a grain, a protein, something raw and crunchy, something creamy, and acid. Miss one and the bowl feels flat. Here the acid comes from quick-pickled onions, the creaminess from a yoghurt-tahini drizzle, and the crunch from cabbage and toasted peanuts.",
-    "ingredients": [
-      "4 boneless chicken thighs, about 600 g",
-      "3 tbsp suya spice (yaji), plus extra to finish",
-      "2 tbsp neutral oil",
-      "1 tbsp tomato paste",
-      "Juice of 1 lime",
-      "1 tsp fine sea salt",
-      "200 g fonio, rinsed (or use bulgur or quinoa)",
-      "400 ml water or stock",
-      "1/4 small red cabbage, finely shredded",
-      "1 carrot, coarsely grated",
-      "1 small red onion, thinly sliced and pickled in lime juice",
-      "Small handful each mint and coriander",
-      "3 tbsp thick yoghurt",
-      "1 tbsp tahini",
-      "2 tbsp roasted peanuts, crushed"
-    ],
-    "steps": [
-      "Mix the suya spice, oil, tomato paste, lime juice and salt into a paste. Coat the chicken and leave it for at least 20 minutes — overnight in the fridge is better.",
-      "Bring the water to a boil in a small pan, add a pinch of salt and stir in the rinsed fonio. Cover, turn the heat to its lowest and steam for 3 minutes. Take it off the heat and leave it covered for 5 minutes, then fluff with a fork.",
-      "Heat a heavy griddle or frying pan until it is properly hot. Cook the chicken for 5 to 6 minutes a side, until charred in patches and cooked through. Rest for 5 minutes, then slice.",
-      "Stir the yoghurt and tahini together with a pinch of salt and a splash of water until it is pourable.",
-      "Build the bowls: fonio first, then cabbage, carrot, pickled onion and sliced chicken. Spoon over the yoghurt drizzle.",
-      "Finish with the herbs, crushed peanuts and a final dusting of suya spice. Serve with lime wedges."
-    ],
-    "tags": [
-      "High protein",
-      "Meal prep",
-      "Ancient grains",
-      "Gluten-free"
-    ],
-    "prepTime": "20 mins",
-    "cookTime": "25 mins",
-    "servings": "Serves 4",
-    "difficulty": "Easy",
-    "featured": false,
-    "published": true,
-    "publishedAt": "2025-11-20T09:00:00.000Z"
-  },
-  {
     "slug": "cooking-with-marcus-samuelsson-identity-on-a-plate",
     "title": "Cooking with Students in Kigali Rwanda",
     "kind": "journal",
