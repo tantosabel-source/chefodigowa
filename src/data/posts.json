@@ -1,55 +1,5 @@
 [
   {
-    "slug": "smoky-jollof-rice-charred-pepper-relish",
-    "title": "Smoky Jollof Rice with Charred Pepper Relish",
-    "kind": "recipe",
-    "category": "Rice & Grains",
-    "excerpt": "The one-pot rice that anchors a Nigerian table — cooked low, finished with fire, and brightened with a fresh pepper relish.",
-    "coverImage": "https://images.pexels.com/photos/13915043/pexels-photo-13915043.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "Jollof rice with grilled chicken and roasted vegetables on a serving dish",
-    "body": "Jollof is not a recipe so much as an argument — about smoke, about patience, and about whose grandmother did it best. I am not here to settle that argument. I am here to teach you the version I cook in professional kitchens: deep red, gently smoky, every grain separate, and genuinely good for you when you build the plate around it.\n\nThe two things that change everything are the base and the heat control. The base is not a sauce you pour on at the end; it is the flavour foundation that the rice absorbs as it cooks. And the heat must stay low — a hard boil will give you rice that is cooked on the outside and chalky in the middle.\n\n## My nutrition note\n\nJollof often gets treated as a carbohydrate to work around. I like to flip that. Cook it with brown or parboiled rice, add a handful of peas or chopped greens in the last ten minutes, and serve it with a generous portion of grilled fish or chicken. You get fibre, protein, resistant starch and a plate that does not feel like a compromise.\n\n## Make it ahead\n\nThe base can be blended and cooked down two days ahead — it actually improves overnight. Keep it in the fridge and bring it to room temperature before adding the rice.",
-    "ingredients": [
-      "400 g long-grain parboiled or brown rice, rinsed until the water runs clear",
-      "6 ripe plum tomatoes, roughly chopped",
-      "2 red bell peppers, deseeded and chopped",
-      "1 large scotch bonnet (adjust to your heat), stemmed",
-      "1 large onion, half blended and half finely sliced",
-      "4 tbsp sunflower or groundnut oil",
-      "2 tbsp tomato paste",
-      "3 bay leaves",
-      "1 tbsp smoked paprika",
-      "1 tsp dried thyme",
-      "2 tsp curry powder",
-      "1 litre good vegetable or chicken stock, hot",
-      "1 tsp fine sea salt, or to taste",
-      "2 handfuls frozen peas or chopped spinach, to finish",
-      "For the relish: 1 red onion, 1 red pepper, 1 chilli, juice of 1 lime, small bunch of coriander"
-    ],
-    "steps": [
-      "Blend the tomatoes, red peppers, scotch bonnet and the roughly chopped half of the onion until smooth. Set aside.",
-      "Warm the oil in a heavy-bottomed pot over a medium heat. Add the sliced onion with a pinch of salt and cook for 5 minutes until soft and just gold at the edges.",
-      "Stir in the tomato paste and cook it out for 3 minutes — it should darken to brick red and smell sweet rather than sharp.",
-      "Pour in the blended pepper base. Add the smoked paprika, thyme, curry powder and bay leaves. Simmer uncovered for 20 to 25 minutes, stirring often, until the sauce has reduced by almost half and the oil begins to sit on top.",
-      "Stir the rinsed rice through the base so every grain is coated. Toast it in the pot for 3 minutes, then pour in the hot stock. Season with salt, bring to a bare simmer, cover tightly and reduce the heat to the lowest setting.",
-      "Cook for 25 to 30 minutes without stirring. At the 20-minute mark, scatter the peas or spinach over the top, replace the lid and let them steam through. If the rice is still firm, add a splash of hot water and give it 5 more minutes.",
-      "Kill the heat and let the pot rest, lid on, for 10 minutes. Fork through gently, then taste — jollof almost always needs one more pinch of salt than you expect.",
-      "For the relish, finely dice the onion, pepper and chilli, toss with lime juice, salt and torn coriander, and spoon over the rice at the table."
-    ],
-    "tags": [
-      "One pot",
-      "West African",
-      "Celebration",
-      "High fibre"
-    ],
-    "prepTime": "25 mins",
-    "cookTime": "55 mins",
-    "servings": "Serves 6",
-    "difficulty": "Medium",
-    "featured": true,
-    "published": true,
-    "publishedAt": "2026-01-18T09:00:00.000Z"
-  },
-  {
     "slug": "cooking-with-marcus-samuelsson-identity-on-a-plate",
     "title": "Cooking with Students in Kigali Rwanda",
     "kind": "journal",
