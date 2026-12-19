@@ -146,50 +146,6 @@
     "publishedAt": "2025-11-20T09:00:00.000Z"
   },
   {
-    "slug": "market-greens-tamarind-toasted-peanut",
-    "title": "Market Greens with Tamarind & Toasted Peanut",
-    "kind": "recipe",
-    "category": "Plant Forward",
-    "excerpt": "A five-minute salad that behaves like a proper dish: bitter leaves, sweet tomato, sour tamarind and a salty peanut crunch.",
-    "coverImage": "https://images.pexels.com/photos/5156052/pexels-photo-5156052.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1100",
-    "imageAlt": "A fresh platter of sliced cucumbers, tomatoes, onions and lemons",
-    "body": "I have a rule in my kitchen: if a salad cannot stand on its own at the table, it does not belong on the menu. This one does. It is the plate I bring to every gathering because it takes minutes and makes people ask for the recipe.\n\nTamarind is the engine. Soak a block of it in hot water, push it through a sieve, and you have a sour, fruity concentrate that works like a more interesting lemon. Mixed with honey, oil and a little fish sauce or soy, it becomes a dressing that can carry stronger leaves.\n\n## Use what is good\n\nSwap the greens for whatever is crisp and local. The technique matters more than the ingredient list: bitter, sweet, sour, salty and fat, all in one bowl. Taste, adjust, taste again.",
-    "ingredients": [
-      "40 g tamarind block, soaked in 100 ml hot water and strained",
-      "1 tbsp honey or palm sugar",
-      "3 tbsp groundnut oil",
-      "1 tsp soy sauce or fish sauce",
-      "1 small red chilli, finely chopped",
-      "1 tsp grated ginger",
-      "200 g mixed greens: rocket, spinach, watercress or young kale",
-      "2 ripe tomatoes, cut into wedges",
-      "1/2 cucumber, sliced",
-      "1/4 red onion, very thinly sliced",
-      "60 g roasted peanuts, roughly crushed",
-      "Small handful mint and coriander leaves"
-    ],
-    "steps": [
-      "Whisk the strained tamarind, honey, oil, soy, chilli and ginger until it is glossy. It should taste aggressively sour and a little sweet — it will soften once it hits the leaves.",
-      "Soak the sliced onion in iced water for 5 minutes and drain well. This takes away the raw sting and keeps the crunch.",
-      "In a wide bowl, layer the greens, tomatoes, cucumber and onion.",
-      "Spoon over the dressing just before serving and toss lightly with your hands so nothing is bruised.",
-      "Finish with crushed peanuts, mint and coriander. Serve immediately."
-    ],
-    "tags": [
-      "Vegan",
-      "15 minutes",
-      "Tamarind",
-      "Side"
-    ],
-    "prepTime": "15 mins",
-    "cookTime": "5 mins",
-    "servings": "Serves 4",
-    "difficulty": "Easy",
-    "featured": false,
-    "published": true,
-    "publishedAt": "2025-10-30T09:00:00.000Z"
-  },
-  {
     "slug": "cooking-with-marcus-samuelsson-identity-on-a-plate",
     "title": "Cooking with Students in Kigali Rwanda",
     "kind": "journal",
